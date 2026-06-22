@@ -71,10 +71,10 @@ Set up environment variables:
 Create a `.env` file in the root of the project and add the following variables:
 
 ```
-REACT_APP_IMAGE_URL=your_image_url
-REACT_APP_AUTH0_DOMAIN=your_auth0_domain
-REACT_APP_AUTH0_CLIENT_ID=your_auth0_client_id
-REACT_APP_LOCATION_ID=your_location_id
+VITE_IMAGE_URL=your_image_url
+VITE_AUTH0_DOMAIN=your_auth0_domain
+VITE_AUTH0_CLIENT_ID=your_auth0_client_id
+VITE_LOCATION_ID=your_location_id
 ```
 
 Start the development server:

@@ -8,7 +8,7 @@ const Footer = ({ Mumbai }) => {
       <div className="playstore">
         <h1>
           For better experience, download the <br />
-          <span>FoodMania app</span> now
+          <span>Mealmate app</span> now
         </h1>
         <div className="download">
           <a
@@ -42,7 +42,7 @@ const Footer = ({ Mumbai }) => {
                 src="https://png.pngtree.com/png-vector/20220705/ourmid/pngtree-food-logo-png-image_5687686.png"
                 alt="MealMate Logo"
               />
-              <strong>FoodMania</strong>
+              <strong>Mealmate</strong>
             </div>
             <p style={{ marginLeft: "18px" }}>
               © 2024 Aniket Sharma made with ❤️
@@ -55,9 +55,9 @@ const Footer = ({ Mumbai }) => {
                     <li>About</li>
                     <li>Careers</li>
                     <li>Team</li>
-                    <li>FoodMania One</li>
-                    <li>FoodMania Instamart</li>
-                    <li>FoodMania Genie</li>
+                    <li>Mealmate One</li>
+                    <li>Mealmate Instamart</li>
+                    <li>Mealmate Genie</li>
                   </ul>
                 </Link>
                 <div className="social">

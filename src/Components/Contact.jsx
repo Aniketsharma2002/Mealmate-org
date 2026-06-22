@@ -21,7 +21,7 @@ const Contact = () => {
     }
 
     emailjs
-      .sendForm("service_mblm2yc", "template_k4sozia", form.current, {
+      .sendForm("service_kxliqkh", "template_k4sozia", form.current, {
         publicKey: "8Lf3L60OYIN91NzVA",
       })
       .then(

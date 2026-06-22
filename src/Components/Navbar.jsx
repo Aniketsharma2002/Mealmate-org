@@ -81,7 +81,7 @@ const Navbar = ({ onSearch }) => {
               src="https://png.pngtree.com/png-vector/20220705/ourmid/pngtree-food-logo-png-image_5687686.png"
               alt="logo"
             />
-            <span className="name">FoodMania</span>
+            <span className="name">Mealmate</span>
           </Link>
         </div>
         <div onClick={handleLocationClick} className="location">

@@ -33,17 +33,31 @@ const Location = ({ onClose }) => {
       setCitylist([]);
       return;
     }
+    if (!import.meta.env.VITE_LOCATION_ID) {
+      setError("Missing LocationIQ API key.");
+      return;
+    }
     setLoading(true);
     setError("");
     try {
       const response = await axios.get(
-        `https://www.swiggy.com/dapi/misc/place-autocomplete?input=${c}`
+        "https://us1.locationiq.com/v1/autocomplete.php",
+        {
+          params: {
+            key: import.meta.env.VITE_LOCATION_ID,
+            q: c,
+            limit: 5,
+            format: "json",
+          },
+          headers: {
+            Accept: "application/json",
+          },
+        }
       );
-      const data = response.data.data;
-      setCitylist(data);
+      setCitylist(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
       setError("Failed to fetch data. Please try again.");
-      console.log(error);
+      console.log("LocationIQ autocomplete error:", error);
     } finally {
       setLoading(false);
     }
@@ -53,19 +67,21 @@ const Location = ({ onClose }) => {
     fetchList(debounceCityValue);
   }, [debounceCityValue]);
 
-  const fetchLatandLong = async (id) => {
-    const response = await axios.get(
-      `https://www.swiggy.com/dapi/misc/address-recommend?place_id=${id}`
-    );
-    const data = response.data;
-    setCordinates({
-      lat: data.data[0]?.geometry?.location?.lat,
-      lng: data.data[0]?.geometry?.location?.lng,
-    });
-    setCityName(data.data[0]?.formatted_address);
-  };
+  const fetchLatandLong = async (location) => {
+    if (!location || !location.lat || !location.lon) return;
 
-  fetchLatandLong();
+    try {
+      setCordinates({
+        lat: location.lat,
+        lng: location.lon,
+      });
+      setCityName(location.display_name || location?.address?.city || location?.address?.town || location?.address?.village || "Selected Location");
+      onClose();
+    } catch (error) {
+      console.error("Error setting location details:", error);
+      setError("Failed to select location. Please try another place.");
+    }
+  };
 
   const getGeoLocation = () => {
     if (navigator.geolocation) {
@@ -76,7 +92,7 @@ const Location = ({ onClose }) => {
 
           try {
             const response = await axios.get(
-              `https://us1.locationiq.com/v1/reverse.php?key=${process.env.REACT_APP_LOCATION_ID}&lat=${latitude}&lon=${longitude}&format=json`
+              `https://us1.locationiq.com/v1/reverse.php?key=${import.meta.env.VITE_LOCATION_ID}&lat=${latitude}&lon=${longitude}&format=json`
             );
             const address = response.data.address || {};
             const city =
@@ -120,7 +136,7 @@ const Location = ({ onClose }) => {
         />
         {loading && <p>Loading...</p>}
         {error && <p className="error-message">{error}</p>}
-        <div className="location-list" onClick={onClose}>
+        <div className="location-list">
           {cityList.length === 0 && (
             <button type="button" onClick={getGeoLocation}>
               <span style={{ display: "flex", gap: "8px", cursor: "pointer" }}>
@@ -131,10 +147,10 @@ const Location = ({ onClose }) => {
             </button>
           )}
           <ul>
-            {cityList.map((e) => (
+            {cityList.map((e, idx) => (
               <li
-                key={e.place_id}
-                onClick={() => fetchLatandLong(e.place_id)}
+                key={e.place_id || e.osm_id || idx}
+                onClick={() => fetchLatandLong(e)}
                 className="city-list"
                 style={{
                   borderBottom: "2px dotted #C7C8CC",
@@ -142,9 +158,9 @@ const Location = ({ onClose }) => {
               >
                 <span style={{ display: "flex", gap: "5px" }}>
                   <i className="fa-solid fa-location-dot"></i>
-                  <h4>{e.structured_formatting.main_text}</h4>
+                  <h4>{e.display_name}</h4>
                 </span>
-                <p>{e.structured_formatting.secondary_text}</p>
+                <p>{e.type ? `${e.type} • ${e.address?.country || ""}` : e.display_name}</p>
               </li>
             ))}
           </ul>

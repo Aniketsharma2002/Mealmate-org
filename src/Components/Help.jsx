@@ -40,8 +40,12 @@ const Help = () => {
     setMessages((prevMessages) => [...prevMessages, userMessage]);
 
     try {
+      const apiKey = import.meta.env.VITE_CHAT_ID;
+      if (!apiKey) {
+        throw new Error("Missing chat API key. Please set VITE_CHAT_ID in .env.");
+      }
       const { data } = await axios({
-        url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${process.env.REACT_APP_CHAT_ID}`,
+        url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`,
         method: "post",
         data: {
           contents: [{ parts: [{ text: message }] }],
@@ -95,7 +99,7 @@ const Help = () => {
           <div className="chat-box">
             <div className="messages" ref={messagesContainerRef}>
               <div className="message bot-message">
-                Hi 👋, Welcome to FoodMania ! How can I assist you today? Fun
+                Hi 👋, Welcome to Mealmate ! How can I assist you today? Fun
                 fact: I'm faster than Zwiggy and Somato because I deliver
                 answers, not just food! 🍔😉
               </div>

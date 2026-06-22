@@ -14,7 +14,7 @@ const Payment = ({ amount, onPaymentSuccess }) => {
       key: "rzp_test_oUfbqC4lUeA9Sa",
       amount: amountInPaise,
       currency: "INR",
-      name: "FoodMania",
+      name: "Mealmate",
       description: "Test Transaction",
       image:
         "https://png.pngtree.com/png-vector/20220705/ourmid/pngtree-food-logo-png-image_5687686.png",

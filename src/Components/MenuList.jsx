@@ -104,7 +104,7 @@ const MenuList = ({ card, bestSeller, showVeg, showNonVeg, showOffers }) => {
                 <div className="menu-item-image-wrapper">
                   <img
                     className="menu-item-image"
-                    src={`${process.env.REACT_APP_IMAGE_URL}${c.card.info.imageId}`}
+                    src={`${import.meta.env.VITE_IMAGE_URL || "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_288,h_360/"}${c.card.info.imageId}`}
                     alt="Menu item"
                     onError={(e) => {
                       e.target.onerror = null; // Prevents infinite loop in case the demo image also fails to load
